@@ -1,0 +1,19 @@
+# Root-level Wrangler config so a Git-connected Cloudflare Worker deploys
+# correctly from the repository root (the dashboard's default root
+# directory). The actual Worker code lives in worker/src/index.js; the
+# canonical config for local development is worker/wrangler.toml.
+name = "nightdesk"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-01"
+
+[durable_objects]
+bindings = [
+  { name = "NIGHTDESK", class_name = "NightDeskDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NightDeskDO"]
+
+# Secrets are NOT stored here. GOOGLE_API_KEY is set in the Cloudflare
+# dashboard by the owner (Settings -> Variables and Secrets -> Add -> Secret).
