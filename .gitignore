@@ -1,0 +1,11 @@
+.env
+*.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+# Runtime data (appointments, messages, call summaries) — never commit.
+data.json
+*.jsonl
+call_summaries.jsonl
