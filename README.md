@@ -1,3 +1,10 @@
+---
+title: NightDesk
+sdk: docker
+app_port: 7860
+license: mit
+---
+
 # NightDesk — After-Hours AI Voice Receptionist
 
 NightDesk answers the phone for small service businesses when nobody is at
