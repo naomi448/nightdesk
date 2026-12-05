@@ -1,0 +1,1 @@
+{"description":"NightDesk after-hours voice receptionist — Cloudflare Workers port of the Python/FastAPI server.","devDependencies":{"wrangler":"^4.0.0"},"name":"nightdesk-worker","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"node tests/simulate_flows.mjs"},"type":"module","version":"1.0.0"}

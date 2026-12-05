@@ -136,3 +136,17 @@ past dates, double-booking) and the degraded no-LLM message flow.
   scripted degraded session.
 - `prompts.py` — welcome greeting, system prompt, degraded-mode lines.
 - `tests/simulate_flows.py` — offline simulation suite.
+
+## Cloudflare Workers (active deployment)
+
+The active deployment target is the Cloudflare Workers port in
+[`worker/`](worker/) — a single-file Worker (`worker/src/index.js`) with a
+SQLite-backed Durable Object holding the appointment store, Gemini called
+over REST, and the same tools, prompts, and degraded mode as the Python
+server above. It was chosen after Render (card on file required),
+Hugging Face Spaces (Docker paywalled), and Leapcell (broken signup) all
+failed; Workers' free plan needs no card and natively supports the
+long-lived WebSocket Conversation Relay needs. Local tests:
+`cd worker && npm test` (31 checks, offline, scripted/fake LLM). Deploy
+steps and design notes: `worker/PORT-REPORT.md`. The Python server in
+this folder remains the reference implementation.

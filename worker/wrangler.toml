@@ -1,0 +1,21 @@
+name = "nightdesk"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# One Durable Object class holds the shared appointment store and serves
+# every call's WebSocket. Free-plan Durable Objects require the SQLite
+# storage backend, hence new_sqlite_classes in the migration.
+[durable_objects]
+bindings = [
+  { name = "NIGHTDESK", class_name = "NightDeskDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NightDeskDO"]
+
+# Secrets are NOT stored here. GOOGLE_API_KEY is set in the Cloudflare
+# dashboard by the owner (Settings -> Variables and Secrets -> Add -> Secret).
+# Optional plain-text variables that may be set in the dashboard or here:
+#   GEMINI_MODEL, GEMINI_FALLBACK_MODEL, LLM_MODE ("scripted" to force the
+#   no-LLM path), TEST_TODAY (YYYY-MM-DD; tests only).
